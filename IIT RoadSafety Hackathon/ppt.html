@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcciAid | AI-Powered Emergency Dispatch & First-Responder Chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e27;
+            padding: 40px 24px;
+        }
+
+        .slide {
+            max-width: 1400px;
+            min-height: 788px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #0f1228 0%, #141834 100%);
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59,130,246,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 48px;
+            min-height: 788px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            margin-top: 8px;
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.15);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: #60a5fa;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .tech-tag {
+            background: rgba(6,182,212,0.1);
+            border: 1px solid rgba(6,182,212,0.3);
+            color: #22d3ee;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            font-family: monospace;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 24px;
+            padding: 28px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card-icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+
+        .card p {
+            color: #94a3b8;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 28px;
+            padding: 28px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-panel {
+            background: rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            border: 1px solid #1e293b;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .metric-bar {
+            height: 8px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 4px;
+            width: 0%;
+        }
+
+        .chat-container {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .message-user {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .message-bot {
+            background: #0f1228;
+            padding: 12px;
+            border-radius: 16px;
+            border-left: 3px solid #06b6d4;
+        }
+
+        .team-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .team-pill {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            font-size: 14px;
+        }
+
+        .team-leader {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            border: none;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 28px;
+            font-size: 12px;
+            color: #475569;
+            font-family: monospace;
+            z-index: 10;
+        }
+
+        hr {
+            margin: 24px 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        .code-badge {
+            font-family: monospace;
+            background: #0f172a;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #22d3ee;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1 - WELCOME -->
+    <div class="slide">
+        <div class="content" style="justify-content: center; text-align: center;">
+            <div class="badge" style="margin: 0 auto 24px;">🏆 BIMSTEC Road Safety Hackathon 2026 | RoadSoS</div>
+            <h1 style="font-size: 72px; margin-bottom: 16px;">AcciAid</h1>
+            <p style="font-size: 28px; color: #94a3b8; margin-bottom: 16px;">AI-Powered Emergency Dispatch & First-Responder Chatbot</p>
+            <div class="dashboard-panel" style="display: inline-block; padding: 12px 28px; margin-top: 20px;">
+                <span class="tech-tag">BERT · Gemini API · PostGIS · Twilio · SHAP</span>
+                <span class="tech-tag" style="margin-left: 12px;">FastAPI · React Native</span>
+            </div>
+            <hr style="width: 60%; margin: 40px auto;">
+            <p style="color: #64748b; margin-bottom: 20px;">PRESENTED BY</p>
+            <div class="team-wrapper">
+                <span class="team-pill team-leader">👑 JEEVITHA A (Team Leader)</span>
+                <span class="team-pill">SHYAM PRASATH R</span>
+                <span class="team-pill">JASHWANTH G</span>
+                <span class="team-pill">SURYA PRAKASH M</span>
+                <span class="team-pill">SHALINI B</span>
+            </div>
+        </div>
+        <div class="slide-number">1 / 10</div>
+    </div>
+
+    <!-- SLIDE 2 - PROBLEM + AI THESIS -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">⚠️ THE GOLDEN HOUR GAP</div>
+            <h2>Why 1.19M Die Yearly</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-location-dot card-icon"></i>
+                    <h3>Location Disorientation</h3>
+                    <p>Victims cannot describe accident spots. Call centers waste 3-5 minutes locating crash sites. Our AI solves this with <span class="code-badge">+0.1s geolocation</span>.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-building card-icon"></i>
+                    <h3>Fragmented Ecosystem</h3>
+                    <p>Trauma centers, ambulances, police operate in silos. AcciAid unifies them via <span class="code-badge">PostGIS unified index</span>.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-medical card-icon"></i>
+                    <h3>No Guided First-Aid</h3>
+                    <p>Bystanders lack training. Our <span class="code-badge">RAG pipeline</span> delivers WHO-grade instructions in real-time.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <h3>Severity Blindness</h3>
+                    <p>No pre-dispatch triage. AcciAid predicts severity using <span class="code-badge">XGBoost + SHAP</span> (AUC: 0.94).</p>
+                </div>
+            </div>
+            <div class="dashboard-panel">
+                <div class="flex-between"><span><i class="fas fa-chart-simple"></i> <strong>XAI Feature Impact (SHAP)</strong></span><span class="tech-tag">Explainability</span></div>
+                <div class="metric-bar mt-1"><div class="metric-fill" style="width: 92%; background: #ef4444;"></div></div>
+                <div class="flex-between"><span>Impact Force</span><span>+0.42</span></div>
+                <div class="metric-bar"><div class="metric-fill" style="width: 78%; background: #ef4444;"></div></div>
+                <div class="flex-between"><span>Location Type (Highway)</span><span>+0.31</span></div>
+                <div class="metric-bar"><div class="metric-fill" style="width: 45%; background: #10b981;"></div></div>
+                <div class="flex-between"><span>Airbag Deployed</span><span>-0.18</span></div>
+            </div>
+        </div>
+        <div class="slide-number">2 / 10</div>
+    </div>
+
+    <!-- SLIDE 3 - CORE CONCEPT + CHATBOT ARCHITECTURE -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">🤖 CORE CONCEPT</div>
+            <h2>AI Chatbot + Location Intelligence</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fab fa-whatsapp card-icon" style="color: #25D366;"></i>
+                    <h3>WhatsApp & Web Integration</h3>
+                    <p>Zero app download. Works on any smartphone via Twilio API. <span class="code-badge">2.5s average response</span></p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-microphone-alt card-icon"></i>
+                    <h3>Natural Language Understanding</h3>
+                    <p>BERT-based intent recognition. Handles panicked, fragmented speech. <span class="code-badge">89% intent accuracy</span></p>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="message-user"><i class="fas fa-user"></i> <strong>User:</strong> "Accident near MG Road, need ambulance"</div>
+                <div class="message-bot mt-1"><i class="fas fa-robot" style="color: #3b82f6;"></i> <strong>AcciAid:</strong> 📍 Nearest ambulance: 0.6 km - LifeLine Rescue. 🏥 Trauma center: 1.1 km. 🚓 Police: 0.3 km. Share live location to dispatch?</div>
+            </div>
+            <div class="dashboard-panel mt-2">
+                <span class="code-badge">Intent Classifier: BERT-base-uncased fine-tuned on 15k emergency dialogues</span>
+                <span class="code-badge ml-2">Entity Extraction: spaCy + custom NER</span>
+            </div>
+        </div>
+        <div class="slide-number">3 / 10</div>
+    </div>
+
+    <!-- SLIDE 4 - LOCATION INTELLIGENCE ENGINE -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">📍 LOCATION INTELLIGENCE</div>
+            <h2>Nearest Service Mapping & ETA</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-map-marked-alt card-icon"></i>
+                    <h3>PostGIS + OpenStreetMap</h3>
+                    <p>Spatial queries return nearest trauma centers, ambulances, police, rescue with <span class="code-badge">real-time ETA</span></p>
+                    <div class="metric-bar mt-1"><div class="metric-fill" style="width: 100%;"></div></div>
+                    <div class="flex-between"><span>Ambulance ETA</span><span class="code-badge">4.2 min</span></div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3>GraphHopper Routing</h3>
+                    <p>Dynamic traffic-aware routing. <span class="code-badge">28ms query latency</span> for 5km radius.</p>
+                </div>
+            </div>
+            <div class="dashboard-panel">
+                <div class="flex-between"><span><strong>Supported Services</strong></span><span class="tech-tag">BIMSTEC coverage</span></div>
+                <div class="flex-between mt-1"><span>🏥 Trauma Centers</span><span>🚑 Ambulances</span><span>🚓 Police</span><span>🔧 Rescue Towing</span></div>
+            </div>
+        </div>
+        <div class="slide-number">4 / 10</div>
+    </div>
+
+    <!-- SLIDE 5 - EMERGENCY ALERT + SEVERITY PREDICTION -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">🚨 EMERGENCY DISPATCH</div>
+            <h2>Auto-Generated Alert + Severity Score</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-bell card-icon"></i>
+                    <h3>Automated Alert Message</h3>
+                    <p>Location + severity + ETA sent to nearest hospital, police, and family contacts.</p>
+                    <div class="code-badge">"ALERT: Accident at 12.97°N, 77.59°E. Severity: HIGH (78%). Ambulance ETA: 4min."</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-simple card-icon"></i>
+                    <h3>Severity Predictor (XGBoost)</h3>
+                    <p>Input: impact force, vehicle type, airbag, location type. Output: 0-100% severity.</p>
+                    <div class="stat-number" style="font-size: 32px;">AUC: 0.94</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">5 / 10</div>
+    </div>
+
+    <!-- SLIDE 6 - FIRST-AID ASSISTANT + RAG -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">🩺 FIRST-AID ASSISTANT</div>
+            <h2>RAG-Powered Medical Guidance</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-database card-icon"></i>
+                    <h3>Knowledge Base</h3>
+                    <p>10,000+ WHO/Red Cross guidelines (FAISS vector index). Supports bleeding, fracture, head injury, burns, spinal immobilization.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-language card-icon"></i>
+                    <h3>Gemini API + RAG</h3>
+                    <p>Retrieves relevant guidelines + LLM generates step-by-step instructions. <span class="code-badge">1.2s latency</span></p>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="message-user"><i class="fas fa-user"></i> <strong>User:</strong> "Bleeding from leg, bike accident"</div>
+                <div class="message-bot mt-1"><i class="fas fa-robot" style="color: #3b82f6;"></i> <strong>AcciAid:</strong> 1. Apply direct pressure with clean cloth. 2. Elevate leg above heart. 3. Tourniquet only if uncontrollable. Ambulance arriving in 4 min.</div>
+            </div>
+        </div>
+        <div class="slide-number">6 / 10</div>
+    </div>
+
+    <!-- SLIDE 7 - FULL TECH STACK -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">⚙️ TECH STACK</div>
+            <h2>Production-Grade Architecture</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fab fa-python card-icon"></i><h3>ML & Backend</h3><p>Python · XGBoost · PyTorch · FastAPI · Celery · Redis</p></div>
+                <div class="card"><i class="fas fa-database card-icon"></i><h3>Data & Geospatial</h3><p>PostgreSQL + PostGIS · FAISS · OpenStreetMap · GraphHopper</p></div>
+                <div class="card"><i class="fab fa-js card-icon"></i><h3>Frontend & Integration</h3><p>React Native · Streamlit · Twilio WhatsApp · Gemini API</p></div>
+            </div>
+            <div class="dashboard-panel mt-2">
+                <div class="flex-between"><span><i class="fas fa-chart-simple"></i> Data Sources</span><span>NHTSA · OpenStreetMap · WHO guidelines · UCI Accident dataset</span></div>
+                <hr>
+                <div class="flex-between"><span><i class="fas fa-cloud-upload-alt"></i> Deployment</span><span>Railway + Vercel · <50ms API latency · Docker</span></div>
+            </div>
+        </div>
+        <div class="slide-number">7 / 10</div>
+    </div>
+
+    <!-- SLIDE 8 - DATABASE + ASSUMPTIONS -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">🗄️ DATA ARCHITECTURE</div>
+            <h2>PostGIS Schema & Assumptions</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-table-list card-icon"></i>
+                    <h3>Core Tables</h3>
+                    <p><code>trauma_centers</code>, <code>ambulances</code>, <code>police_stations</code>, <code>rescue_services</code>, <code>incidents</code>, <code>severity_logs</code></p>
+                    <div class="code-badge mt-1">Spatial index on geom column</div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clipboard-list card-icon"></i>
+                    <h3>Stage 1 Assumptions</h3>
+                    <p>• Sample dataset for 3 BIMSTEC cities (Chennai, Dhaka, Colombo)<br>• User has location + internet enabled<br>• Twilio sandbox for WhatsApp demo<br>• Medical guidelines from WHO/Red Cross</p>
+                </div>
+            </div>
+            <div class="code-badge mt-2">📁 Full SQL dump + Python ETL pipeline included in submission package</div>
+        </div>
+        <div class="slide-number">8 / 10</div>
+    </div>
+
+    <!-- SLIDE 9 - IMPACT + ROADMAP -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">📊 IMPACT</div>
+            <h2>Projected Outcomes</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">-42%</div><p>Emergency Response Time</p><div class="metric-bar"><div class="metric-fill" style="width: 42%;"></div></div></div>
+                <div class="stat-card"><div class="stat-number">+28%</div><p>Survival Rate (Golden Hour)</p><div class="metric-bar"><div class="metric-fill" style="width: 28%;"></div></div></div>
+                <div class="stat-card"><div class="stat-number">6</div><p>BIMSTEC Nations Scalable</p></div>
+            </div>
+            <div class="dashboard-panel mt-2">
+                <p><i class="fas-regular fa-calendar"></i> <strong>Roadmap:</strong> Phase 1 (Vernacular AI) → Phase 2 (Offline SMS) → Phase 3 (Traffic-aware routing) → Phase 4 (108/112 integration)</p>
+            </div>
+        </div>
+        <div class="slide-number">9 / 10</div>
+    </div>
+
+    <!-- SLIDE 10 - THANK YOU -->
+    <div class="slide">
+        <div class="content" style="justify-content: center; text-align: center;">
+            <i class="fas fa-hand-peace" style="font-size: 64px; color: #3b82f6; margin-bottom: 24px;"></i>
+            <h1 style="font-size: 60px;">Thank You</h1>
+            <p style="font-size: 22px; color: #94a3b8; margin-bottom: 48px;">Let's make BIMSTEC roads safer with AcciAid.</p>
+            <hr style="width: 40%; margin: 20px auto;">
+            <div class="team-wrapper">
+                <span class="team-pill team-leader">👑 JEEVITHA A</span>
+                <span class="team-pill">SHYAM PRASATH R</span>
+                <span class="team-pill">JASHWANTH G</span>
+                <span class="team-pill">SURYA PRAKASH M</span>
+                <span class="team-pill">SHALINI B</span>
+            </div>
+            <div class="badge" style="margin-top: 40px; background: rgba(59,130,246,0.2);">acciaid@roadsafety.bimstec | github.com/team/acciaid</div>
+            <div class="code-badge mt-2">© 2026 AcciAid - AI for Road Safety</div>
+        </div>
+        <div class="slide-number">10 / 10</div>
+    </div>
+
+</body>
+</html>

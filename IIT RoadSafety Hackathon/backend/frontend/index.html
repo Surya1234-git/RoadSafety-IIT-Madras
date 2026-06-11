@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AcciAid - Emergency Response System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🚑</span>
+                <span class="logo-text">AcciAid</span>
+                <span class="badge">EMERGENCY RESPONSE</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="dot green"></span> API Online
+                </div>
+                <div class="stat-badge">
+                    <span class="dot blue"></span> AI Ready
+                </div>
+                <select id="languageSelect" class="language-select">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="hi">🇮🇳 Hindi</option>
+                    <option value="ta">🇮🇳 Tamil</option>
+                    <option value="bn">🇧🇩 Bengali</option>
+                    <option value="ne">🇳🇵 Nepali</option>
+                    <option value="si">🇱🇰 Sinhala</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Main Content - 2 Panels (Chat + Services) -->
+        <div class="main-content">
+            <!-- Left Panel - Chat -->
+            <div class="chat-panel">
+                <div class="panel-header">
+                    <h3>💬 Emergency Dispatch</h3>
+                    <div class="action-buttons">
+                        <button id="voiceBtn" class="icon-btn" title="Voice Emergency">🎤</button>
+                        <button id="uploadImageBtn" class="icon-btn" title="Upload Accident Image">📸</button>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            🚑 <strong>AcciAid Emergency Response</strong><br><br>
+                            Welcome to AI-powered emergency assistance.<br><br>
+                            <strong>Quick Commands:</strong><br>
+                            • 🚨 SOS - Immediate dispatch<br>
+                            • 🚔 Police - Police assistance<br>
+                            • 🩸 Bleeding - First aid<br>
+                            • 🦴 Fracture - First aid<br>
+                            • 🚑 Ambulance - Medical help<br><br>
+                            <em>Share your location for nearby services.</em>
+                        </div>
+                        <div class="message-time">System Ready</div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <input type="text" id="messageInput" placeholder="Describe emergency or type command..." autocomplete="off">
+                    <button id="sendBtn">📤 Send</button>
+                    <button id="locationBtn" class="location-btn">📍 Share Location</button>
+                </div>
+                
+                <div class="quick-actions">
+                    <button class="quick-btn emergency" data-msg="SOS Emergency">🚨 SOS</button>
+                    <button class="quick-btn police" data-msg="Police Required">🚔 Police</button>
+                    <button class="quick-btn medical" data-msg="First aid for bleeding">🩸 Bleeding</button>
+                    <button class="quick-btn medical" data-msg="First aid for fracture">🦴 Fracture</button>
+                    <button class="quick-btn ambulance" data-msg="Need ambulance">🚑 Ambulance</button>
+                    <button class="quick-btn coordinator" data-msg="Test AI Coordinator" style="background: #8b5cf6;">🤖 AI Test</button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Services & Contacts -->
+            <div class="services-panel">
+                <div class="panel-header">
+                    <h3>📍 Nearby Emergency Services</h3>
+                </div>
+                <div id="servicesList">
+                    <div class="service-placeholder">Share location to see nearby services</div>
+                </div>
+                
+                <!-- Severity Card (shows when emergency detected) -->
+                <div id="severityCardContainer" style="display: none;"></div>
+                
+                <!-- Emergency Timeline (shows when emergency detected) -->
+                <div id="timelineContainer" style="display: none;"></div>
+                
+                <!-- Emergency Contacts Section -->
+        <!-- Emergency Contacts Section -->
+<div class="contacts-section">
+    <h4>📱 Emergency Contacts</h4>
+    <input type="text" id="contactName" placeholder="Name (e.g., Mother, Father)">
+    <input type="text" id="contactNumber" placeholder="Phone Number (10 digits)">
+    <button id="saveContactBtn" class="save-contact">➕ Save Emergency Contact</button>
+    <div id="contactsList">
+        <div class="contact-placeholder" style="color: #475569; text-align: center; padding: 20px; font-size: 12px;">
+            No contacts saved. Add family or friends to call them during emergencies.
+        </div>
+    </div>
+</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

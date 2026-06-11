@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadSoS - Winning Hackathon Presentation 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a0a2a;
+            padding: 30px 20px;
+        }
+
+        .slide {
+            max-width: 1280px;
+            min-height: 720px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(59,130,246,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 48px 56px;
+            height: 100%;
+            min-height: 720px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-subtitle {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 40px;
+            border-left: 3px solid #3b82f6;
+            padding-left: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #eef2ff;
+            border-radius: 24px;
+            padding: 28px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(59,130,246,0.15);
+            border-color: #3b82f6;
+        }
+
+        .card-icon {
+            font-size: 42px;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #475569;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+            flex: 1;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4, #3b82f6);
+            border-radius: 3px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            background: white;
+        }
+
+        .step-circle {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 3px solid #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #3b82f6;
+            margin: 0 auto 16px;
+            background: white;
+        }
+
+        .chat-container {
+            background: #1e293b;
+            border-radius: 32px;
+            padding: 32px;
+            margin-top: 20px;
+            flex: 1;
+        }
+
+        .message-user {
+            background: #3b82f6;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 20px;
+            border-bottom-right-radius: 4px;
+            max-width: 70%;
+            margin-bottom: 16px;
+        }
+
+        .message-bot {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 18px 24px;
+            border-radius: 20px;
+            border-bottom-left-radius: 4px;
+            max-width: 85%;
+            margin-left: auto;
+            margin-bottom: 16px;
+        }
+
+        .team-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: auto;
+            margin-bottom: 20px;
+        }
+
+        .team-pill {
+            background: #f1f5f9;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .team-leader {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            border: none;
+        }
+
+        .gradient-slide {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+        }
+
+        .gradient-slide .slide-title {
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-slide .slide-subtitle {
+            color: #cbd5e1;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 24px;
+            right: 32px;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+            z-index: 10;
+        }
+
+        .problem-title {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .problem-title p {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .problem-title h4 {
+            font-size: 22px;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+
+        hr {
+            margin: 24px 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: WELCOME -->
+    <div class="slide gradient-slide">
+        <div class="content" style="justify-content: center; text-align: center;">
+            <div class="badge" style="background: rgba(255,255,255,0.15); color: white; width: fit-content; margin: 0 auto 24px;">🏆 BIMSTEC Road Safety Hackathon 2026</div>
+            <div class="slide-title" style="font-size: 72px; margin-bottom: 16px;">RoadSoS</div>
+            <p style="font-size: 28px; color: #cbd5e1; margin-bottom: 16px;">Bridging the Golden Hour Gap</p>
+            <p style="font-size: 18px; color: #94a3b8; margin-bottom: 60px;">AI-Powered Emergency Response for BIMSTEC Nations</p>
+            <hr style="background: linear-gradient(90deg, transparent, #334155, transparent); width: 50%; margin: 20px auto;">
+            <p style="font-size: 18px; font-weight: 500; color: #94a3b8; margin-bottom: 20px;">PRESENTED BY</p>
+            <div class="team-wrapper">
+                <span class="team-pill team-leader">👑 JEEVITHA A (Team Leader)</span>
+                <span class="team-pill">⚡ SHYAM PRASATH R</span>
+                <span class="team-pill">🎯 JASHWANTH G</span>
+                <span class="team-pill">🚀 SURYA PRAKASH M</span>
+                <span class="team-pill">🌟 SHALINI B</span>
+            </div>
+        </div>
+        <div class="slide-number">1 / 7</div>
+    </div>
+
+    <!-- SLIDE 2: THE CRISIS + PROBLEM STATEMENT TITLE -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">⚠️ THE CRISIS</div>
+            <div class="slide-title">Why 1.19M Die Each Year</div>
+            <div class="slide-subtitle">Three systemic failures that cost lives during the Golden Hour</div>
+            
+            <!-- Problem Statement Title Box -->
+            <div class="problem-title">
+                <p><i class="fas fa-quote-left"></i> The Challenge</p>
+                <h4>"Bridging the Golden Hour Gap: An AI-Powered, Location-Aware Emergency Response System for Road Accident Victims in BIMSTEC Countries"</h4>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-map-marked-alt card-icon"></i>
+                    <h3>📍 Location Disorientation</h3>
+                    <p>Victims cannot describe accident spots on unfamiliar highways. Call centers waste 3-5 minutes just locating the crash site.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-building card-icon"></i>
+                    <h3>📞 Fragmented Ecosystem</h3>
+                    <p>Trauma centers, ambulances, police, and rescue operate in silos. No unified directory across BIMSTEC nations.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-medical card-icon"></i>
+                    <h3>🩺 No Guided First-Aid</h3>
+                    <p>Bystanders want to help but lack medical training. Wrong actions can worsen spinal injuries or internal bleeding.</p>
+                </div>
+            </div>
+            <div class="stat-card" style="margin-top: 20px; padding: 20px; text-align: center; background: #fef2f2; border: 1px solid #fecaca;">
+                <p style="color: #dc2626; font-weight: 700;">⏱️ Every minute of delay increases fatality risk by 10%</p>
+            </div>
+        </div>
+        <div class="slide-number">2 / 7</div>
+    </div>
+
+    <!-- SLIDE 3: OUR SOLUTION -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">💡 OUR SOLUTION</div>
+            <div class="slide-title">Introducing AcciAid</div>
+            <div class="slide-subtitle">AI Chatbot + Location Intelligence + Emergency Dispatch</div>
+            <div class="grid-3" style="flex: 0.8;">
+                <div class="card" style="text-align: center;">
+                    <i class="fab fa-whatsapp card-icon" style="color: #25D366;"></i>
+                    <h3>WhatsApp & Web</h3>
+                    <p>Zero app download. Works on any smartphone.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-microphone-alt card-icon"></i>
+                    <h3>Voice + Text AI</h3>
+                    <p>Natural language understanding for panicked calls.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-location-dot card-icon"></i>
+                    <h3>Live Location</h3>
+                    <p>Instant mapping to nearest emergency services.</p>
+                </div>
+            </div>
+            <div class="grid-3" style="flex: 0.8; margin-top: 0;">
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-ambulance card-icon"></i>
+                    <h3>Ambulance + Trauma</h3>
+                    <p>Closest medical help in seconds</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <h3>Police + Rescue</h3>
+                    <p>Complete emergency coverage</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fas fa-book-medical card-icon"></i>
+                    <h3>First-Aid Guide</h3>
+                    <p>Real-time medical instructions</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">3 / 7</div>
+    </div>
+
+    <!-- SLIDE 4: HOW IT WORKS -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">🔄 USER JOURNEY</div>
+            <div class="slide-title">From Accident to Aid in 30 Seconds</div>
+            <div class="slide-subtitle">5-step intelligent workflow</div>
+            <div class="timeline">
+                <div class="step"><div class="step-circle">1</div><p><strong>Share Location</strong><br>User sends live GPS</p></div>
+                <div class="step"><div class="step-circle">2</div><p><strong>AI Analysis</strong><br>Detects emergency type</p></div>
+                <div class="step"><div class="step-circle">3</div><p><strong>Query DB</strong><br>Finds nearest services</p></div>
+                <div class="step"><div class="step-circle">4</div><p><strong>Instant Results</strong><br>Distances + contacts</p></div>
+                <div class="step"><div class="step-circle">5</div><p><strong>Auto-Alert</strong><br>Notifies authorities</p></div>
+            </div>
+            <div class="stat-card" style="margin-top: 20px; padding: 20px; background: #ecfdf5; border: 1px solid #a7f3d0;">
+                <p style="color: #059669; font-weight: 700; text-align: center;">✅ Total response time: Under 30 seconds from first message</p>
+            </div>
+        </div>
+        <div class="slide-number">4 / 7</div>
+    </div>
+
+    <!-- SLIDE 5: LIVE DEMO -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">💬 LIVE INTERACTION</div>
+            <div class="slide-title">See AcciAid in Action</div>
+            <div class="slide-subtitle">Real chat simulation with emergency response</div>
+            <div class="chat-container">
+                <div class="message-user">
+                    <i class="fas fa-user"></i> Accident near Electronic City Phase 1, need ambulance and police
+                </div>
+                <div class="message-bot">
+                    <i class="fas fa-robot"></i> <strong>AcciAid Assistant</strong><br><br>
+                    📍 <strong>Nearest Ambulance:</strong> LifeLine Rescue – 0.6 km – +91 98765 43210<br>
+                    🏥 <strong>Trauma Center:</strong> Apollo Hospital – 1.1 km – 24/7 Emergency<br>
+                    🚓 <strong>Police Station:</strong> Electronic City Police – 0.3 km – 100<br>
+                    🔧 <strong>Rescue Tow:</strong> 24x7 Roadside Assist – 0.8 km<br><br>
+                    <strong>🩺 First-Aid:</strong> Keep victim still. Apply pressure to bleeding. Do not remove helmet.<br><br>
+                    ⚠️ <em>Share live location with these services? Reply YES to dispatch instantly.</em>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">5 / 7</div>
+    </div>
+
+    <!-- SLIDE 6: IMPACT + TECH -->
+    <div class="slide">
+        <div class="content">
+            <div class="badge">📊 PROJECTED IMPACT</div>
+            <div class="slide-title">Saving Lives at Scale</div>
+            <div class="slide-subtitle">Measurable outcomes across BIMSTEC nations</div>
+            <div class="grid-2" style="flex: 0.7;">
+                <div class="stat-card">
+                    <i class="fas fa-charging-station" style="font-size: 40px; color: #3b82f6; margin-bottom: 12px;"></i>
+                    <div class="stat-number">-42%</div>
+                    <p style="font-weight: 600;">Emergency Response Time</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heartbeat" style="font-size: 40px; color: #3b82f6; margin-bottom: 12px;"></i>
+                    <div class="stat-number">+28%</div>
+                    <p style="font-weight: 600;">Survival Rate (Golden Hour)</p>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <div class="card" style="background: #f8fafc;">
+                    <h3 style="display: flex; align-items: center; gap: 10px;"><i class="fas fa-microchip"></i> Tech Stack</h3>
+                    <p><strong>AI:</strong> Google Gemini API • <strong>Backend:</strong> Python FastAPI • <strong>Database:</strong> PostgreSQL + PostGIS • <strong>Frontend:</strong> Streamlit + Twilio WhatsApp • <strong>Maps:</strong> OpenStreetMap/Google Places</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">6 / 7</div>
+    </div>
+
+    <!-- SLIDE 7: THANK YOU -->
+    <div class="slide gradient-slide">
+        <div class="content" style="justify-content: center; text-align: center;">
+            <i class="fas fa-hand-peace" style="font-size: 72px; color: #60a5fa; margin-bottom: 24px;"></i>
+            <div class="slide-title" style="font-size: 64px;">Thank You</div>
+            <p style="font-size: 22px; color: #cbd5e1; margin-bottom: 48px;">Let's make BIMSTEC roads safer, together.</p>
+            <hr style="background: linear-gradient(90deg, transparent, #334155, transparent); width: 50%; margin: 20px auto;">
+            <p style="font-size: 18px; font-weight: 600; color: #94a3b8; margin-bottom: 16px;">Team AcciAid</p>
+            <div class="team-wrapper">
+                <span class="team-pill team-leader">👑 JEEVITHA A (Team Leader)</span>
+                <span class="team-pill">SHYAM PRASATH R</span>
+                <span class="team-pill">JASHWANTH G</span>
+                <span class="team-pill">SURYA PRAKASH M</span>
+                <span class="team-pill">SHALINI B</span>
+            </div>
+            <div style="margin-top: 40px;">
+                <span class="badge" style="background: rgba(255,255,255,0.1);"><i class="fas fa-envelope"></i> acciaid@roadsafety.bimstec</span>
+            </div>
+        </div>
+        <div class="slide-number">7 / 7</div>
+    </div>
+
+</body>
+</html>
